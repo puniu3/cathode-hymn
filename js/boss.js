@@ -189,11 +189,12 @@ function phaseBreak(e) {
   if (e.hp <= 0 && G.lives === B.lives0 && G.bombs === B.bombs0) {
     const bonus = 20000 * (B.phase + 1);
     addScore(bonus);
+    G.captures++;
     floater(e.x, e.y - 64, 'CAPTURE!', PALETTE.graze);
   }
   clearBullets(true);
   sfx('phaseBreak');
-  flash(PALETTE.boss, 0.7);
+  flash(PALETTE.boss, 0.8);
   shockwave(e.x, e.y, PALETTE.boss, 380);
   addShake(11);
   e.hp = INVULN_HP;             // invulnerable through the break pause

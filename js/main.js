@@ -24,6 +24,14 @@ const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d', { alpha: false });
 let dpr = 1;
 
+// Integration debug hooks (URL hash): #god = unkillable, #full = max power/bombs.
+// Combine with stage.js's #skip=<section>. E.g. index.html#god&skip=boss
+const DEBUG = window.location.hash.slice(1).split('&').reduce((m, kv) => {
+  const [k, v] = kv.split('=');
+  if (k) m[k] = v === undefined ? true : v;
+  return m;
+}, {});
+
 function fit() {
   dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(CANVAS_W * dpr);
@@ -48,6 +56,7 @@ function startRun() {
   G.paused = false;
   setPaused(false);
   prevMode = 'play';
+  if (DEBUG.full) { G.power = PLAYER.maxPower; G.bombs = 6; G.lives = 6; }
   sfx('select');
   music('stage');
 }
@@ -179,6 +188,7 @@ function tick(dt) {
         break;
       }
       G.runT += dt;
+      if (DEBUG.god) G.player.invuln = Math.max(G.player.invuln, 9);
       updateStage(dt);
       updateEnemies(dt);
       updatePlayer(dt);

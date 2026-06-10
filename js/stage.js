@@ -174,6 +174,13 @@ export function resetStage() {
   dtv = 0;
   resetBoss();
   enterStep(0);
+  // Integration debug hook: #skip=<stepname> jumps the timeline (e.g. #god&skip=boss).
+  const m = /(?:^|[#&])skip=([a-z0-9]+)/.exec(window.location.hash);
+  if (m) {
+    for (let i = 0; i < STEPS.length; i++) {
+      if (STEPS[i].name === m[1]) { enterStep(i); break; }
+    }
+  }
 }
 
 export function updateStage(dt) {

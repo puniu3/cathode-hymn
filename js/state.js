@@ -55,6 +55,7 @@ export const G = {
   score: 0, hiScore: 0,
   lives: 0, bombs: 0, power: 0, graze: 0,
   extendsGiven: 0,
+  captures: 0,        // boss spells captured (no death/bomb during the phase)
 
   player: {
     x: PLAYER.startX, y: PLAYER.startY,
@@ -93,6 +94,7 @@ export function resetRun() {
   G.power = 0;
   G.graze = 0;
   G.extendsGiven = 0;
+  G.captures = 0;
   G.runT = 0;
   G.stageT = 0;
   G.intensity = 0;
