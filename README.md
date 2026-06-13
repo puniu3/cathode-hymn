@@ -3,7 +3,7 @@
 A small browser bullet-hell game, generated in one shot by **Claude Fable 5**. This
 repository preserves the artifact and documents how it was made; it is not a game release.
 
-▶ **Play:** `<PAGES_URL>` *(filled in on publish)*
+▶ **Play:** <https://puniu3.github.io/cathode-hymn/>
 
 ![Title screen](screenshots/title.png)
 
